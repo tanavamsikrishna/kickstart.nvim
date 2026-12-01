@@ -386,6 +386,7 @@ require('lazy').setup {
   -- Highlight TODO, NOTE, etc. in comments
   {
     'folke/todo-comments.nvim',
+    enabled = false,
     event = 'VimEnter',
     dependencies = { 'nvim-lua/plenary.nvim' },
     opts = { signs = false, keywords = { NOTE = { color = 'info' } } },
