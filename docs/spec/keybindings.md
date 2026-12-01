@@ -152,7 +152,6 @@ Word search is fff `fw`, not mini.pick.
 | --- | --- |
 | `<localleader>f` | Format buffer |
 | `<localleader>y` | Copy with filepath / filetype context |
-| `<localleader>p` | Copy relative path |
 | `\` | Explorer toggle |
 | `\|` | Explorer reveal current file |
 | `<C-h/j/k/l>` | Window focus |

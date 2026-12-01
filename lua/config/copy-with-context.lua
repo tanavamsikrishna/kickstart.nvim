@@ -1,4 +1,5 @@
---- Copy lines with filepath and filetype context to clipboard
+--- Clipboard copies: `<localleader>y` (line or selection with path context)
+--- and `:CopyRelativePath` (cwd-relative buffer path, no keymap).
 ---@param start_line integer
 ---@param end_line integer
 local function copy_with_context(start_line, end_line)
@@ -40,8 +41,7 @@ vim.keymap.set('v', context_copy_keymap, function()
   )
 end, { desc = 'Copy selected lines with context to clipboard' })
 
--- Copy relative path to system clipboard
-vim.keymap.set('n', '<localleader>p', function()
+vim.api.nvim_create_user_command('CopyRelativePath', function()
   local path = vim.fn.expand '%:.'
   vim.fn.setreg('+', path)
   vim.notify('Copied relative path: ' .. path)
