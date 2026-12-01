@@ -11,6 +11,11 @@ return {
     opleader = { line = 'mc', block = 'mb' },
     extra = { above = 'mcO', below = 'mco', eol = 'mcA' },
   },
+  config = function(_, opts)
+    require('Comment').setup(opts)
+    -- Block comments are not in commentstring; Comment.nvim needs both.
+    require('Comment.ft').set('goose', { '//%s', '/*%s*/' })
+  end,
   init = function()
     -- Neovim 0.10+ maps gc/gcc globally. See :help gc-default.
     pcall(vim.keymap.del, { 'n', 'x' }, 'gc')

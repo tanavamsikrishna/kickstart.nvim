@@ -1,5 +1,7 @@
 --- On-demand Treesitter parser install, highlighting, and indent for each buffer.
 ---
+--- Goose is registered on `User TSUpdate` (not in the nvim-treesitter registry).
+---
 --- On FileType, maps the filetype to parser(s) (special cases for svelte and
 --- markdown), installs missing parsers, then starts highlighting. Skips empty
 --- buftype, git/meta filetypes, files over 1 MB, and buffers with a line longer
@@ -58,6 +60,27 @@ return {
   build = ':TSUpdate',
   branch = 'main',
   config = function()
+    -- Goose is not in the nvim-treesitter registry. Parser sources live in
+    -- aardappel/goose at tree-sitter/, and parser.c is not checked in, so
+    -- TSInstall has to generate it. Queries are vendored: that directory also
+    -- holds Helix queries, and nvim-treesitter's copy fails on the subdirectory.
+    local goose_revision = 'a4b796d3b284458ce64167df5b876eb619a426cb'
+    vim.api.nvim_create_autocmd('User', {
+      pattern = 'TSUpdate',
+      callback = function()
+        require('nvim-treesitter.parsers').goose = {
+          install_info = {
+            url = 'https://github.com/aardappel/goose',
+            location = 'tree-sitter',
+            revision = goose_revision,
+            generate = true,
+            generate_from_json = false,
+          },
+          tier = 2,
+        }
+      end,
+    })
+
     -- To install the required Tree-sitter parsers on demand
     local ts_manager_group =
       vim.api.nvim_create_augroup('TreesitterManager', { clear = true })

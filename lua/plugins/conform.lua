@@ -4,7 +4,8 @@
 --- formatter is configured. Skips when `vim.g.disable_autoformat` or
 --- `vim.b.disable_autoformat` is set (Marimo `.py` notebooks set the buffer flag
 --- automatically). CSS/JS/TS use `vim.g.frontend_file_formatter` or `biome-check`.
---- Nushell uses `nu-formatter.sh` from PATH. Markdown mdformat wraps at 80.
+--- Nushell uses `nu-formatter.sh` from PATH. Goose uses `goose format -`.
+--- Markdown mdformat wraps at 80.
 
 -- Disable formatting for Marimo notebooks
 vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
@@ -47,6 +48,10 @@ local opts = {
     dockerfmt = {
       command = 'dockerfmt',
     },
+    goose = {
+      command = 'goose',
+      args = { 'format', '-' },
+    },
     mdformat = {
       command = 'mdformat',
       args = { '--number', '--wrap', 'no', '-' },
@@ -70,6 +75,7 @@ local opts = {
     xml = { 'xmllint' },
     yaml = { 'yamlfmt' },
     go = { 'gofmt' },
+    goose = { 'goose' },
   },
   stop_after_first = true,
 }

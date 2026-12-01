@@ -199,8 +199,19 @@ return {
           client.server_capabilities.completionProvider = nil
         end,
       })
+      -- Compiler is the language server: `goose lsp` on PATH.
+      -- A buffer outside a git repo is its own program, so fall back to its directory.
+      vim.lsp.config('goose', {
+        cmd = { 'goose', 'lsp' },
+        filetypes = { 'goose' },
+        root_dir = function(bufnr, on_dir)
+          local name = vim.api.nvim_buf_get_name(bufnr)
+          on_dir(vim.fs.root(bufnr, { '.git' }) or vim.fs.dirname(name))
+        end,
+      })
       vim.lsp.enable {
         'cssls',
+        'goose',
         'jsonls',
         'lua_ls',
         'marksman',
