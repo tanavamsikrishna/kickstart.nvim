@@ -1,15 +1,15 @@
 --- Label-based jump and Treesitter selection (flash.nvim).
 ---
---- `F` jumps (`n`, `x`, `o`). `<leader>v` selects a syntax node.
---- Char-mode stays on for `f`, `t`, `T`, `;`, `,` and must not bind `F`.
+--- `S` jumps (`n`, `o` only, so visual-mode `S` stays nvim-surround's).
+--- `<leader>v` selects a syntax node. Char mode is disabled so builtin
+--- `f`/`F`/`t`/`T`/`;`/`,` find-char motions stay Vim's.
 
 ---@type Flash.Config
 local config_options = {
   modes = {
     char = {
-      -- Default list is f,F,t,T,;, and array merge is by index, so this
-      -- has to overwrite the `F` slot or char-mode keeps the backward find.
-      keys = { 'f', 't', 'T', ';', ',' },
+      -- Disabled: builtin f/F/t/T/;/, stay plain find-char motions.
+      enabled = false,
     },
     treesitter = {
       label = { style = 'overlay' },
@@ -29,9 +29,9 @@ return {
       desc = 'Select syntax node',
     },
     {
-      'F',
+      'S',
       function() require('flash').jump() end,
-      mode = { 'n', 'x', 'o' },
+      mode = { 'n', 'o' },
       desc = 'Jump to location',
     },
   },

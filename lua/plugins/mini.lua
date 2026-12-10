@@ -2,8 +2,8 @@
 --
 -- `\` toggles the explorer; `|` reveals the current file in it.
 -- `<leader>n` clears active notifications (history is kept).
--- `f*` opens pickers; `/` and `?` remain Vim search. `fn` searches
--- under the Neovim config dir. Picker/explorer use Mini defaults
+-- Pickers sit directly on free `<leader>` leaves (`<leader>k`, `<leader>D`,
+-- …); `/` and `?` remain Vim search. Picker/explorer use Mini defaults
 -- (fuzzy matching, default float window); only `trash` behaviour
 -- from the previous explorer is kept (`permanent_delete = false`).
 
@@ -87,49 +87,34 @@ return {
         desc = 'Clear notifications',
       },
       {
-        'fh',
-        function() require('mini.pick').builtin.help() end,
-        desc = 'Search Help',
-      },
-      {
-        'fk',
+        '<leader>k',
         function() require('mini.extra').pickers.keymaps() end,
         desc = 'Search Keymaps',
       },
       {
-        'fd',
+        '<leader>D',
         function() require('mini.extra').pickers.diagnostic() end,
-        desc = 'Search Diagnostics',
+        desc = 'Search Diagnostics (all buffers)',
       },
       {
-        'fr',
+        '<leader>r',
         function() require('mini.pick').builtin.resume() end,
         desc = 'Search Resume',
       },
       {
-        'f.',
+        '<leader>.',
         function() require('mini.extra').pickers.oldfiles() end,
         desc = 'Search Recent Files ("." for repeat)',
       },
       {
-        'fc',
+        '<leader>c',
         function() require('mini.extra').pickers.commands() end,
         desc = 'Search Commands',
       },
       {
-        'fb',
+        '<leader><leader>',
         function() require('mini.pick').registry.buffers() end,
         desc = 'Find existing buffers',
-      },
-      {
-        'fn',
-        function()
-          require('mini.pick').builtin.files(
-            nil,
-            { source = { cwd = vim.fn.stdpath 'config' } }
-          )
-        end,
-        desc = 'Search Neovim files',
       },
     },
   },
