@@ -180,7 +180,6 @@ return {
             function() _jump_to_target_diagnostic(vim.diagnostic.get_prev()) end,
             'Previous Diagnostic'
           )
-
         end,
       })
 
@@ -211,6 +210,7 @@ return {
       })
       vim.lsp.enable {
         'cssls',
+        'fish_lsp',
         'goose',
         'jsonls',
         'lua_ls',
