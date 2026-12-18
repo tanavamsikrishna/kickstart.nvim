@@ -16,6 +16,13 @@ the full 40-character git commit id. One bullet per change (theme or intent),
 not per upstream commit. The entry shape is defined by the skill. Use
 `Applied: none` or `Skipped: none` when that list is empty.
 
+### 2026-12-18 — Windows README install recipes
+
+- Upstream through: `4f379a430c3c7635dffd1f31ace88b34685bf973`
+- Applied: none
+- Skipped:
+  - Windows Chocolatey / MSVC build-tools install recipes and telescope-fzf-native build notes — this tree's `Readme.md` is project-local variables, not the kickstart install guide
+
 ### 2026-10-17 — treesitter buffer validity
 
 - Upstream through: `8e35dbedb7966e3a95e1f26f9fc1179ab6c68db4`
