@@ -85,25 +85,7 @@ return {
 
     -- Dap UI setup
     -- For more information, see |:help nvim-dap-ui|
-    dapui.setup {
-      -- Set icons to characters that are more likely to work in every terminal.
-      --    Feel free to remove or use ones that you like more! :)
-      --    Don't feel like these are good choices.
-      icons = { expanded = '▾', collapsed = '▸', current_frame = '*' },
-      controls = {
-        icons = {
-          pause = '⏸',
-          play = '▶',
-          step_into = '⏎',
-          step_over = '⏭',
-          step_out = '⏮',
-          step_back = 'b',
-          run_last = '▶▶',
-          terminate = '⏹',
-          disconnect = '⏏',
-        },
-      },
-    }
+    dapui.setup {}
 
     -- Change breakpoint icons
     vim.api.nvim_set_hl(0, 'DapBreak', { fg = '#e51400' })
@@ -129,5 +111,15 @@ return {
     -- If you need to customize the python debugger configuration, you can do it here.
     -- For example, to point to a specific virtual environment:
     require('dap-python').setup 'uv'
+    table.insert(dap.configurations.python, {
+      type = 'python',
+      request = 'launch',
+      name = 'Launch file (Project Root)',
+      program = '${file}',
+      -- Set cwd dynamically (e.g., LSP root, git root, or Neovim's cwd)
+      cwd = function()
+        return vim.fs.root(0, { 'pyproject.toml', '.git' }) or vim.fn.getcwd()
+      end,
+    })
   end,
 }
