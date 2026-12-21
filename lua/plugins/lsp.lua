@@ -208,8 +208,23 @@ return {
           on_dir(vim.fs.root(bufnr, { '.git' }) or vim.fs.dirname(name))
         end,
       })
+      vim.lsp.config('dprint', {
+        cmd = { 'dprint', 'lsp' },
+        filetypes = { 'json5' },
+        -- Without this, dprint lsp returns no formatting when the project has
+        -- no dprint.json(c); the global config is used instead. Local still wins.
+        init_options = { useGlobalConfig = true },
+        -- No marker found → nil root; the global config above still formats.
+        root_markers = {
+          'dprint.json',
+          '.dprint.json',
+          'dprint.jsonc',
+          '.dprint.jsonc',
+        },
+      })
       vim.lsp.enable {
         'cssls',
+        'dprint',
         'fish_lsp',
         'goose',
         'jsonls',
