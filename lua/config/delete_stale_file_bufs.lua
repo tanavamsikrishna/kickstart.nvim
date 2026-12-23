@@ -1,6 +1,6 @@
 -- Track file-buffer access in a JSON global persisted by mksession, and remove
--- stale or Git-unlisted buffers. Git failures fall back to age-based cleanup;
--- modified buffers are never forced.
+-- stale, missing, or Git-unlisted buffers. Git failures fall back to age-based
+-- cleanup; modified buffers are never forced.
 
 local function get_access_times()
   local raw = vim.g.LocalFileBufferAccessTimes
@@ -56,29 +56,25 @@ local function delete_stale_file_bufs()
   ---
   ---@param buf number
   ---@return boolean to_delete Whether to delete
-  ---@return string reason The reason for the decision
   local function should_delete(buf)
-    if vim.bo[buf].modified then return false, 'Modified buffer' end
-    if vim.bo[buf].buftype ~= '' then return true, 'Non-file buffer' end
+    if vim.bo[buf].modified then return false end
+    if vim.bo[buf].buftype ~= '' then return true end
     local path = vim.api.nvim_buf_get_name(buf)
-    if path == '' then return false, 'Unnamed buffer' end
+    if path == '' then return false end
+    if vim.uv.fs_stat(path) == nil then return true end
     local last_access = access_times[path]
-    if git_files ~= nil and not git_files[path] then
-      return true, 'Not a local vcs file'
-    end
-    return last_access == nil or last_access < cutoff, 'No recent access'
+    if git_files ~= nil and not git_files[path] then return true end
+    return last_access == nil or last_access < cutoff
   end
 
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
     local path = vim.api.nvim_buf_get_name(buf)
-    local to_delete, reason = should_delete(buf)
+    local to_delete = should_delete(buf)
     if to_delete then
       local ok, err =
         pcall(vim.api.nvim_buf_delete, buf, { force = false, unload = false })
       access_times[path] = nil
-      if ok then
-        vim.notify('Deleted ' .. buf .. ' ' .. path .. ', reason: ' .. reason)
-      else
+      if not ok then
         vim.notify(
           'Could not delete buffer ' .. path .. ': ' .. tostring(err),
           vim.log.levels.WARN
@@ -97,5 +93,6 @@ local function delete_stale_file_bufs()
 end
 
 vim.api.nvim_create_user_command('DeleteStaleFileBufs', delete_stale_file_bufs, {
-  desc = 'Delete file buffers not listed by Git or not accessed in the last seven days',
+  desc = 'Delete file buffers that are missing, not listed by Git, or not'
+    .. ' accessed in the last seven days',
 })
