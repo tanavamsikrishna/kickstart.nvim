@@ -18,13 +18,14 @@ meanings; new maps must fit those meanings.
 | `F1`–`F7` | debugger | Session control (continue, step, UI) |
 
 `g` and `m` are parallel single-letter prefixes. Other operator grammar
-stays with the plugin or Vim: `ys`/`cs`/`ds` surround, `y`/`p` yank/put.
+stays with the plugin or Vim: `sa`/`sd`/`sr` surround (`sf`/`sF` find,
+`sh` highlight; mini.surround defaults, replacing builtin `s`), `y`/`p`
+yank/put.
 
 Vim `m{letter}` (set mark) is unused here. `M` stays “cursor to middle of
 window.” Operator-pending `m` (e.g. `dma` delete-to-mark) is unmapped.
 `f`/`F`/`t`/`T` stay builtin find/till-char (Flash char mode is
-disabled). `S` is Flash jump (`n`/`o` only, so visual `S` stays
-nvim-surround's). `j` is not a prefix; `jj` is the count-aware display-line
+disabled). `S` is Flash jump (`n`/`x`/`o`). `j` is not a prefix; `jj` is the count-aware display-line
 motion. `J` stays join. `/` and `?` stay Vim search. `d/foo`, `dj`, and `dma`
 stay Vim motions.
 
@@ -36,8 +37,8 @@ stay Vim motions.
 3. **A key is either a leaf or a prefix, never both.** Mapping `gr` as
    references forbids `gra`/`grr`/…. Mapping `ma` as code action forbids
    `ma*` maps. `mc`/`mb` *are* prefixes (comment operators + `mcc`/`mbc`).
-   `S` is a leaf (Flash jump): do not add `S*` maps, and do not map `S` in
-   visual mode (nvim-surround's). `/` is a leaf (Vim search).
+   `S` is a leaf (Flash jump): do not add `S*` maps.
+   `/` is a leaf (Vim search).
    `<leader>v` is a leaf: do not add `<leader>v*` maps later.
 4. **Prefer an existing group.** `<leader>` pickers, `<leader>h` git hunk,
    `<leader>t` toggle. Semantic edits go under `m`, not a new `<leader>`
@@ -51,7 +52,7 @@ stay Vim motions.
 
 ## Go-to (`g`)
 
-LSP maps are buffer-local on `LspAttach`. Flash jump is `S` (`n`, `o`),
+LSP maps are buffer-local on `LspAttach`. Flash jump is `S` (`n`, `x`, `o`),
 not under `g`.
 
 | Keys | Action |
@@ -96,7 +97,7 @@ go here (`me`, …).
 | --- | --- | --- |
 | `<leader>d` | Diagnostic float | `n` |
 | `<leader>q` | Diagnostic loclist | `n` |
-| `S` | Flash jump | `n`, `o` |
+| `S` | Flash jump | `n`, `x`, `o` |
 | `<leader>v` | Visual: syntax node (Flash) | `n`, `x` |
 | `<localleader>f` | Format buffer | `n` |
 

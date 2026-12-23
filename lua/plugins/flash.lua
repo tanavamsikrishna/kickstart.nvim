@@ -1,6 +1,6 @@
 --- Label-based jump and Treesitter selection (flash.nvim).
 ---
---- `S` jumps (`n`, `o` only, so visual-mode `S` stays nvim-surround's).
+--- `S` jumps (`n`, `x`, `o`).
 --- `<leader>v` selects a syntax node. Char mode is disabled so builtin
 --- `f`/`F`/`t`/`T`/`;`/`,` find-char motions stay Vim's.
 
@@ -31,7 +31,7 @@ return {
     {
       'S',
       function() require('flash').jump() end,
-      mode = { 'n', 'o' },
+      mode = { 'n', 'x', 'o' },
       desc = 'Jump to location',
     },
   },

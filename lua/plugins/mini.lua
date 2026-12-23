@@ -1,4 +1,4 @@
--- Mini.nvim: picker, floating file explorer, and sessions.
+-- Mini.nvim: picker, floating file explorer, sessions, and surround.
 --
 -- `\` toggles the explorer; `|` reveals the current file in it.
 -- `<leader>n` clears active notifications (history is kept).
@@ -61,8 +61,43 @@ return {
 
       -- extra pickers (keymaps, diagnostics, commands, oldfiles, LSP)
       require('mini.extra').setup {}
+      -- global vim.ui.input; must precede mini.files, which saves the current
+      -- vim.ui.input at setup and restores it when the explorer closes
+      local MiniInput = require 'mini.input'
+      MiniInput.setup {
+        handlers = {
+          key = function(state, key)
+            if key == vim.keycode '<C-a>' then
+              state.caret = 1
+            elseif key == vim.keycode '<M-f>' then
+              return MiniInput.default_key(state, vim.keycode '<S-Right>')
+            elseif key == vim.keycode '<M-b>' then
+              return MiniInput.default_key(state, vim.keycode '<S-Left>')
+            elseif key == vim.keycode '<M-BS>' then
+              return MiniInput.default_key(state, vim.keycode '<C-w>')
+            end
+            return MiniInput.default_key(state, key)
+          end,
+          -- Some terminals render the default '▏' caret double-cell, leaving a
+          -- blank cell after it mid-text; ASCII '|' has unambiguous width
+          view = MiniInput.gen_view.floatwin {
+            to_chunks = function(state, max_width)
+              local winborder =
+                vim.fn.exists('+winborder') == 0 and '' or vim.o.winborder
+              local no_border = winborder == 'none'
+              return MiniInput.state_to_chunks(state, max_width, {
+                include_prompt = no_border,
+                include_hint = no_border,
+                symbol_caret = '|',
+              })
+            end,
+          },
+        },
+      }
       -- file explorer; deletes go to the mini trash, not permanent
       require('mini.files').setup { options = { permanent_delete = false } }
+      -- surround: `sa`/`sd`/`sr` (`sf`/`sF` find, `sh` highlight)
+      require('mini.surround').setup {}
     end,
     keys = {
       {
