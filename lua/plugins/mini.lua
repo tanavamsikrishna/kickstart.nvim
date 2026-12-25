@@ -143,6 +143,11 @@ return {
       },
       {
         '<leader>c',
+        function() require('mini.extra').pickers.git_files { scope = 'modified' } end,
+        desc = 'Find Git changes',
+      },
+      {
+        '<leader>C',
         function() require('mini.extra').pickers.commands() end,
         desc = 'Search Commands',
       },

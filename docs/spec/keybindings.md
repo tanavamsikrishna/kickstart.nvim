@@ -114,11 +114,12 @@ stays a motion. Word search is fff `<leader>w`, not mini.pick.
 | Keys | Action |
 | --- | --- |
 | `<leader>f` | Files |
+| `<leader>c` | Git changes |
+| `<leader>C` | Commands |
 | `<leader>g` | Grep (plain, regex, fuzzy, definition) |
 | `<leader>w` | Grep word / selection (fff) |
 | `<leader>.` | Recent files |
 | `<leader>k` | Keymaps |
-| `<leader>c` | Commands |
 | `<leader>D` | Diagnostics (all buffers) |
 | `<leader>r` | Resume last picker |
 | `<leader><leader>` | Buffers |
