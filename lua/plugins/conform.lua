@@ -2,13 +2,9 @@
 ---
 --- Filetype → formatter map lives in this file. Falls back to LSP format when no
 --- formatter is configured. Skips when `vim.g.disable_autoformat` or
---- `vim.b.disable_autoformat` is set (Marimo `.py` notebooks set the buffer flag
---- automatically). CSS/JS/TS use `vim.g.frontend_file_formatter` or `biome-check`.
---- Nushell uses `nu-formatter.sh` from PATH. Goose uses `goose format -`.
---- Markdown mdformat wraps at 80. JSON5 has no conform formatter; it falls
---- back to the dprint LSP (see lsp.lua).
+--- `vim.b.disable_autoformat` is set.
 
--- Disable formatting for Marimo notebooks
+-- Disable formatting for Marimo notebooks (sets the buffer flag above).
 vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
   pattern = '*.py',
   callback = function()
@@ -39,19 +35,22 @@ local opts = {
     return { lsp_format = 'fallback' }
   end,
   formatters = {
+    -- Nushell: `nu-formatter.sh` from PATH.
     nu_formatter = {
       command = 'nu-formatter.sh',
     },
     dockerfmt = {
       command = 'dockerfmt',
     },
+    -- Goose: reads stdin via `goose format -`.
     goose = {
       command = 'goose',
       args = { 'format', '-' },
     },
+    -- Markdown options live in ~/.mdformat.toml.
     mdformat = {
       command = 'mdformat',
-      args = { '--number', '--wrap', 'no', '-' },
+      args = { '-' },
     },
   },
   formatters_by_ft = {
@@ -60,6 +59,7 @@ local opts = {
     fish = { 'fish_indent' },
     html = { 'prettierd' },
     javascript = frontend_formatter,
+    -- JSON5 has no conform formatter; it falls back to the dprint LSP (see lsp.lua).
     json = { 'biome-check' },
     lisp = { 'cljfmt' },
     lua = { 'stylua' },
