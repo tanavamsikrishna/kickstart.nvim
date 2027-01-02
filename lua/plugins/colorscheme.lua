@@ -110,24 +110,27 @@ local color_schemes = {
 -- local selected_theme = 'bones'
 local selected_theme = 'alabaster_dark'
 
---[[ -- Fix UI issues
+-- Fix UI issues
 vim.api.nvim_create_autocmd('ColorScheme', {
   callback = function()
-    vim.api.nvim_set_hl(0, 'LspSignatureActiveParameter', { bold = true })
-    vim.api.nvim_set_hl(0, 'DiagnosticFloatingHint', { link = 'DiagnosticFloatingInfo' })
-    vim.api.nvim_set_hl(0, 'MiniStatuslineFilename', { foreground = 'darkgreen' })
-    vim.api.nvim_set_hl(0, 'MatchParen', { bold = true, fg = 'black', underline = true })
-  end,
-}) ]]
+    -- vim.api.nvim_set_hl(0, 'LspSignatureActiveParameter', { bold = true })
+    -- vim.api.nvim_set_hl(0, 'DiagnosticFloatingHint', { link = 'DiagnosticFloatingInfo' })
+    -- vim.api.nvim_set_hl(0, 'MiniStatuslineFilename', { foreground = 'darkgreen' })
+    vim.api.nvim_set_hl(0, 'MatchParen', { bold = true, underline = true })
 
--- vim.cmd.colorscheme 'habamax'
+    if require('utils').is_plugin_registered 'tiny-cmdline.nvim' then
+      local normal_bg = vim.api.nvim_get_hl(0, { name = 'Normal', link = false }).bg
+      vim.api.nvim_set_hl(0, 'TinyCmdlineNormal', { bg = normal_bg })
+      vim.api.nvim_set_hl(0, 'TinyCmdlineBorder', { bg = normal_bg })
+    end
+  end,
+})
 
 local theme = color_schemes[selected_theme]
 local spec = {
   dir = theme.dir,
   name = theme.name,
   lazy = false,
-  -- enabled = false,
   dependencies = theme.dependencies,
   priority = 1000,
   config = function()
@@ -141,7 +144,5 @@ local spec = {
     end
   end,
 }
-if theme.repo then
-  spec[1] = theme.repo
-end
+if theme.repo then spec[1] = theme.repo end
 return spec
