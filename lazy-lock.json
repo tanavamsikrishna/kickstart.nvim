@@ -4,7 +4,7 @@
   "blink.cmp": { "branch": "main", "commit": "78336bc89ee5365633bcf754d93df01678b5c08f" },
   "conform.nvim": { "branch": "master", "commit": "d016443b1275c990cb7b278777e1129ee403191f" },
   "dropbar.nvim": { "branch": "master", "commit": "72807fded05b0222c8cf583802c8cf1e128e1e60" },
-  "fff": { "branch": "main", "commit": "99e1ac5934fc1557d32e106a6018d738b70d8316" },
+  "fff": { "branch": "main", "commit": "f1484657ef1b122ecd335dd2e66bd39fba85ed65" },
   "flash.nvim": { "branch": "main", "commit": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a" },
   "friendly-snippets": { "branch": "main", "commit": "7a1c9f7897a4eb078b157a04c7af81e5869215b1" },
   "gitsigns.nvim": { "branch": "main", "commit": "af9d944f1975414b5642cc189fb80af65f04d547" },
